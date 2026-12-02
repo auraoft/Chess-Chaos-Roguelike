@@ -93,7 +93,7 @@ export const pullServerTurnState = async () => {
 // INCOMING BOARD UPDATES
 // =============================================================================
 
-const handleBoardUpdate = (boardData) => {
+export const handleBoardUpdate = (boardData) => {
     if (boardData.userId === getUserId()) {
         console.log("Received a Pusher piece move event, but we initiated it, so ignoring it");
         return;
