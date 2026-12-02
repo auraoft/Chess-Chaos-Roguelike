@@ -32,6 +32,7 @@ import {
     initNetwork,
     pullServerBoardState,
     pullServerTurnState,
+    handleTurnUpdate,
 } from './network.js';
 import { apiGet, apiPost, getUserId, playCaptureSounds } from './utils.js';
 import { startPageBackground } from './animated-bg.js';
@@ -138,6 +139,8 @@ const handleClientMove = async (slot, targetCol, targetRow) => {
     response = await apiPost('/api/turns', {clientSecret, userId: getUserId(), action: 'INCREMENT_TURN',});
     if (!response.success) {
         console.log("Failed to update Turn State on server. Message: ", response.message);
+    } else {
+        handleTurnUpdate(response);
     }
 };
 
