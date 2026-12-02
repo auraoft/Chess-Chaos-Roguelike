@@ -32,7 +32,7 @@ export function initNetwork({ clientSecret }) {
 // =============================================================================
 
 function initializePusher() {
-    const pusherKey = 'e8e241cce30912124291';
+    const pusherKey = 'f51d2a7885dd7ab180e4';
 	const pusherCluster = 'us2';
     const CHANNEL_NAME = 'chess-events';
     const EVENT_TYPE_BOARD_UPDATE = 'board-event';
